@@ -197,7 +197,7 @@ function tabbar(active) {
   return `<div class="tabwrap"><div class="tabfade"></div><nav class="tabbar" aria-label="Main"><div class="tabs">${t('home', 'folder', 'Months', '#/')}${t('insights', 'chart', 'Insights', '#/insights')}${t('settings', 'setting', 'Settings', '#/settings')}</div><a class="fab" href="#/add" aria-label="Add entry">${ic('add', 24, 'var(--on-ink)', 2)}</a></nav></div>`;
 }
 function hdr(title, back = '#/', right = '') {
-  return `<div class="hdr"><a class="cb" href="${back}" aria-label="Back">${ic('back')}</a><h1>${title}</h1>${right || '<span style="width:44px"></span>'}</div>`;
+  return `<div class="hdr"><a class="cb" href="${back}" aria-label="Back">${ic('back')}</a>${title ? `<h1>${title}</h1>` : '<span></span>'}${right || '<span style="width:44px"></span>'}</div>`;
 }
 function sheet(html, onMount) {
   closeSheet();
@@ -308,6 +308,104 @@ route(/^\/setup\/stickers$/, () => {
   $('#startgo').onclick = async () => { S.setupDone = true; await saveS(); unlocked = true; go('#/'); };
 });
 
+/* ================= pixel garden ================= */
+const PLANTS = {"daisy": [[".........", "..PP.PP..", ".PPPPPPP.", "PPPYYYPPP", "PPYYYYYPP", ".PPYYYPP.", ".PPPPPPP.", "..PP.PP..", "....G....", "..GGG.GG.", "...HGGG..", "....G...."], {"G": "#6CC072", "H": "#4E9F56", "P": "#F7A8C8", "Y": "#FFD45E"}], "tulip": [[".........", ".R..R..R.", ".RR.R.RR.", ".RRRRRRR.", ".RRrRrRR.", "..RRRRR..", "...RRR...", "....G....", ".GG.G....", "..GGG.GG.", "....GGH..", "....G...."], {"G": "#6CC072", "H": "#4E9F56", "R": "#EF5A5A", "r": "#C93D3D"}], "sunflower": [["..Y.Y.Y..", ".YYYYYYY.", "YYbbbbbYY", ".YbObObY.", "YYbbbbbYY", ".YYYYYYY.", "..Y.Y.Y..", "....G....", ".GGGG....", "...GG.GG.", "....GGGG.", "....G...."], {"G": "#6CC072", "H": "#4E9F56", "Y": "#FFC93C", "b": "#9A5B2E", "O": "#6B3A1E"}], "lavender": [["....L....", "...lLl...", "...LLL...", "...lLl...", "...LLL...", "...lLl...", "...LLL...", "....G....", "..G.G.G..", "...GGG...", "....G....", "....G...."], {"G": "#6CC072", "H": "#4E9F56", "L": "#A98BE8", "l": "#7E62C9"}], "golden": [["x...S...x", "...SSS...", "..SSoSS..", ".SSoWoSS.", "SSoWWWoSS", ".SSoWoSS.", "..SSoSS..", "x..SSS..x", "....G....", ".GGGG.GG.", "...GGGG..", "....G...."], {"G": "#6CC072", "H": "#4E9F56", "S": "#FFC21A", "o": "#FF9F1C", "W": "#FFF3B0", "x": "#FFB703"}], "sprout": [[".........", ".........", ".........", ".........", ".........", ".........", ".........", ".GG...GG.", "..GG.GG..", "...GGG...", "....G....", "....G...."], {"G": "#6CC072", "H": "#4E9F56"}], "bud": [[".........", ".........", ".........", ".........", "....p....", "...pPp...", "...pPp...", "....G....", "..G.G....", "..GGG.G..", "....GGG..", "....G...."], {"G": "#6CC072", "H": "#4E9F56", "p": "#E58AB0", "P": "#F7B6CF"}], "wilted": [[".........", ".........", ".........", ".....ww..", "....wwww.", "....wWww.", ".....ww..", "....d....", "....d....", "...dd....", "....d....", "....d...."], {"w": "#B9A58C", "W": "#8E7B63", "d": "#9A8F6A"}], "seed": [[".........", ".........", ".........", ".........", ".........", ".........", ".........", ".........", ".........", ".........", "....b....", "...bbb..."], {"b": "#8A6A48"}], "none": [[".........", ".........", ".........", ".........", ".........", ".........", ".........", ".........", ".........", ".........", ".........", "........."], {}]};
+function plantSVG(kind, w) {
+  const [rows, col] = PLANTS[kind]; const W = rows[0].length, H = rows.length;
+  let r = ''; rows.forEach((row, y) => [...row].forEach((ch, x) => { if (col[ch]) r += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${col[ch]}"/>`; }));
+  return `<svg width="${w}" height="${Math.round(w * H / W)}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+}
+const plantFor = (n) => n <= 1 ? 'daisy' : n === 2 ? 'tulip' : n === 3 ? 'sunflower' : n === 4 ? 'lavender' : 'golden';
+const PLANT_NAME = { daisy: 'Daisy', tulip: 'Tulip', sunflower: 'Sunflower', lavender: 'Lavender', golden: 'Golden bloom' };
+const daysIn = (k) => new Date(+k.slice(0, 4), +k.slice(5, 7), 0).getDate();
+const dailyLimit = (k) => S.budget ? Math.round(S.budget / daysIn(k)) : 0;
+const isoDay = (dt) => `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+// Every day from the first entry to today: state + streak
+function gardenDays() {
+  const out = {}, logged = {};
+  E.forEach((e) => { logged[e.date] = true; if (e.type === 'out') out[e.date] = (out[e.date] || 0) + e.amount; });
+  const res = {}; const t = todayStr();
+  const first = E.length ? E.reduce((m, e) => e.date < m ? e.date : m, t) : t;
+  let streak = 0; const d = parseD(first);
+  for (let i = 0; i < 4000; i++) {
+    const day = isoDay(d); if (day > t) break;
+    const lim = dailyLimit(mkey(day)); const spent = out[day] || 0;
+    let st;
+    if (day === t) st = spent > lim ? 'wilt' : 'today';
+    else if (!logged[day]) { st = 'seed'; streak = 0; }
+    else if (spent <= lim) { streak++; st = 'bloom'; }
+    else { st = 'wilt'; streak = 0; }
+    res[day] = { st, streak: st === 'bloom' ? streak : (st === 'today' ? streak : 0), spent, lim };
+    d.setDate(d.getDate() + 1);
+  }
+  return res;
+}
+const plantKind = (g) => !g ? 'none' : g.st === 'bloom' ? plantFor(g.streak) : g.st === 'wilt' ? 'wilted' : g.st === 'seed' ? 'seed' : g.st === 'today' ? 'sprout' : 'none';
+let GM = null;
+route(/^\/garden(?:\/(\d{4}-\d{2}))?$/, (km) => {
+  if (!S.budget) return gardenSetup();
+  const G = gardenDays(); const cur = curKey(); const k = km || GM || cur; GM = k;
+  const keys = [...new Set([...monthKeys()])].sort().slice(-6);
+  if (!keys.includes(k)) keys.push(k);
+  const dim = daysIn(k); const lim = dailyLimit(k); const t = todayStr();
+  const offset = (new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, 1).getDay() + 6) % 7;
+  let cells = '', blooms = 0, wilts = 0, seeds = 0, best = 0, run = 0;
+  for (let d = 1; d <= dim; d++) {
+    const day = `${k}-${pad(d)}`; const g = G[day]; const kind = plantKind(g); const isT = day === t;
+    if (g?.st === 'bloom') { blooms++; run = g.streak; best = Math.max(best, run); } else if (g) run = 0;
+    if (g?.st === 'wilt') wilts++; if (g?.st === 'seed') seeds++;
+    const label = !g ? 'not yet' : g.st === 'bloom' ? `${PLANT_NAME[kind]}, ${g.streak}-day streak` : g.st === 'wilt' ? 'wilted, over the daily limit' : g.st === 'seed' ? 'seed, nothing logged' : 'growing today';
+    cells += `<button class="plot ${isT ? 'today' : ''}" ${g ? `data-day="${day}"` : 'disabled'} aria-label="${d}: ${label}"><span class="pl">${plantSVG(kind, 32)}</span><i class="soil"></i><b class="num">${d}</b></button>`;
+  }
+  const g0 = G[t]; const curM = k === cur;
+  const todayCard = curM && g0 ? `<button class="card row gtoday" data-day="${t}"><span class="gpot">${plantSVG(g0.st === 'wilt' ? 'wilted' : 'sprout', 32)}<i class="soil" style="width:36px"></i></span>
+      <span class="col" style="flex:1;gap:6px;min-width:0"><span class="between"><b style="font-size:15px">${g0.st === 'wilt' ? 'Today wilted' : 'Today’s sprout'}</b><span class="num small muted" style="font-weight:700">${money(g0.spent)} of ${money(lim)}</span></span>
+      <span class="bar"><i style="width:${Math.min(100, g0.spent / Math.max(1, lim) * 100)}%;background:var(--${g0.st === 'wilt' ? 'r' : 'g'})"></i></span>
+      <span class="small muted" style="line-height:18px">${g0.st === 'wilt' ? `You’re ${money(g0.spent - lim)} over today. Tomorrow is a fresh plot.` : `Stay under ${money(lim)} today and a ${PLANT_NAME[plantFor(g0.streak + 1)].toLowerCase()} blooms tonight.`}</span></span></button>` : '';
+  const tile = (v, l, c = '') => `<div class="card col" style="padding:14px;gap:2px"><span class="num" style="font-size:22px;font-weight:800;${c}">${v}</span><span class="muted" style="font-size:12px;font-weight:600;line-height:16px">${l}</span></div>`;
+  const tiles = curM ? tile(blooms, blooms === 1 ? 'Flower so far' : 'Flowers so far') + tile(g0 ? g0.streak : 0, 'Day streak') + tile(dim - new Date().getDate(), 'Days to grow')
+    : tile(blooms, 'Flowers bloomed') + tile(wilts, 'Days wilted', wilts ? 'color:var(--r)' : '') + tile(best + (best === 1 ? ' day' : ' days'), 'Best streak');
+  const legend = `<div class="card col" style="padding:16px 18px;gap:14px"><div class="col" style="gap:4px"><h2 class="h2">How your garden grows</h2><p class="muted" style="font-size:14px;font-weight:500;line-height:20px">Spend less than your daily limit and a flower blooms. The longer your streak, the rarer the flower.</p></div>
+    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px">${['daisy', 'tulip', 'sunflower', 'lavender', 'golden'].map((p, i) => `<div class="col" style="align-items:center;gap:4px">${plantSVG(p, 30)}<span class="muted" style="font-size:11px;font-weight:700">${i === 4 ? '5+ days' : i + 1 + (i ? ' days' : ' day')}</span></div>`).join('')}</div>
+    <div class="row" style="gap:16px;flex-wrap:wrap"><span class="row" style="gap:8px;font-size:13px;font-weight:700">${plantSVG('wilted', 20)}Wilted: over the limit</span><span class="row" style="gap:8px;font-size:13px;font-weight:700">${plantSVG('seed', 20)}Seed: nothing logged</span></div></div>`;
+  app().innerHTML = `<div class="screen">${hdr('Your garden', '#/', `<button class="cb" id="gset" aria-label="Daily limit settings">${ic('setting')}</button>`)}
+    <div class="hscroll" id="gmon">${keys.map((x) => `<button class="chip ${x === k ? 'on' : ''}" data-k="${x}">${shortMonth(x)}</button>`).join('')}</div>
+    ${todayCard}
+    <div class="card col garden" style="padding:16px 12px 14px;gap:12px"><div class="between" style="padding:0 6px"><h2 class="h2">${monthName(k)}</h2><span class="small muted" style="font-weight:700">Limit ${money(lim)} a day</span></div>
+      <div class="ggrid">${'MTWTFSS'.split('').map((d) => `<span class="gh">${d}</span>`).join('')}${'<span></span>'.repeat(offset)}${cells}</div></div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">${tiles}</div>
+    ${legend}</div>`;
+  $('#gmon').onclick = (ev) => { const b = ev.target.closest('[data-k]'); if (b) go('#/garden/' + b.dataset.k); };
+  app().querySelectorAll('[data-day]').forEach((b) => b.onclick = () => gardenDaySheet(b.dataset.day, G[b.dataset.day]));
+  $('#gset').onclick = () => amountSheet('Monthly budget', S.budget, async (v) => { S.budget = v; await saveS(); render(); });
+  const sel = $('#gmon .chip.on'); sel && sel.scrollIntoView({ inline: 'center', block: 'nearest' });
+});
+function gardenDaySheet(day, g) {
+  const kind = plantKind(g); const list = E.filter((e) => e.date === day).sort(byDateDesc);
+  const title = g.st === 'bloom' ? `${PLANT_NAME[kind]} bloomed` : g.st === 'wilt' ? 'This one wilted' : g.st === 'seed' ? 'Just a seed' : 'Growing today';
+  const sub = g.st === 'bloom' ? `${g.streak}-day streak` : g.st === 'wilt' ? `${money(g.spent - g.lim)} over the limit` : g.st === 'seed' ? 'Nothing was logged this day' : `${money(Math.max(0, g.lim - g.spent))} left today`;
+  const col = g.st === 'wilt' ? 'r' : 'g';
+  sheet(`<div class="row" style="gap:16px;align-items:flex-start"><span class="gpot big">${plantSVG(kind === 'none' ? 'seed' : kind, 48)}<i class="soil" style="width:54px;height:7px"></i></span>
+      <div class="col" style="flex:1;gap:4px;min-width:0"><span class="small muted" style="font-size:14px;font-weight:700">${longDate(day).replace(/ \d{4}$/, '')}</span><h2 style="font-size:22px;font-weight:800">${title}</h2><span class="row" style="gap:6px;font-size:14px;font-weight:700;color:var(--${g.st === 'seed' ? 'muted' : col})">${sub}</span></div>
+      <button class="cb sm" data-close aria-label="Close">${ic('close', 16, 'var(--ink)', 2)}</button></div>
+    ${g.st !== 'seed' ? `<div class="col" style="gap:8px"><div class="between" style="font-size:14px;font-weight:700"><span>Spent</span><span class="num">${money(g.spent)} <span class="muted" style="font-weight:600">of ${money(g.lim)}</span></span></div><span class="bar" style="height:8px"><i style="width:${Math.min(100, g.spent / Math.max(1, g.lim) * 100)}%;background:var(--${col})"></i></span></div>` : ''}
+    ${list.length ? `<div style="background:var(--soft);border-radius:18px;padding:2px 14px">${list.slice(0, 6).map((e) => entryRow(e)).join('')}</div>${list.length > 6 ? `<p class="small muted" style="text-align:center">+${list.length - 6} more</p>` : ''}` : `<a class="btn soft" href="#/add?date=${day}">${ic('add', 18, 'var(--ink)', 2)}Add an entry for this day</a>`}
+    ${list.length ? `<a class="btn soft" href="#/month/${mkey(day)}">See ${monthName(mkey(day))}</a>` : ''}`);
+}
+function gardenSetup() {
+  const soil = ['seed', 'sprout', 'daisy', 'tulip', 'sunflower'].map((p) => `<span class="col" style="align-items:center">${plantSVG(p, 34)}<i class="soil" style="width:38px;height:7px"></i></span>`).join('');
+  app().innerHTML = `<div class="screen full" style="gap:22px">${hdr('', '#/')}
+    <div class="card garden row" style="padding:26px 16px 18px;justify-content:space-around;align-items:flex-end">${soil}</div>
+    <div class="col" style="gap:8px"><h1 style="font-size:28px;font-weight:800;letter-spacing:-.4px;line-height:34px">Grow a garden with your money habits</h1>
+      <p class="muted" style="font-size:16px;font-weight:500;line-height:23px">Every day you spend less than your daily limit, a flower blooms. Keep a streak going and rarer flowers appear. Go over and it wilts.</p></div>
+    <label class="field"><span>Monthly spending budget</span><div class="input">${ic('wallet', 20, 'var(--muted)')}<input id="gb" inputmode="numeric" placeholder="e.g. 25000"></div><b id="gper" class="small" style="color:var(--g)"></b></label>
+    <button class="btn" id="gplant" style="margin-top:auto" disabled>Plant my garden</button></div>`;
+  const k = curKey(); const inp = $('#gb');
+  inp.oninput = () => { const v = parseFloat(inp.value.replace(/[^\d.]/g, '')) || 0; $('#gplant').disabled = !(v > 0); $('#gper').textContent = v > 0 ? `That’s ${S.currency}${Math.round(v / daysIn(k)).toLocaleString('en-IN')} a day in ${monthName(k)}` : ''; };
+  $('#gplant').onclick = async () => { const v = parseFloat(inp.value.replace(/[^\d.]/g, '')) || 0; if (!(v > 0)) return; S.budget = Math.round(v * 100); await saveS(); render(); toast('Garden planted', 'Stay under your daily limit to grow flowers'); };
+  setTimeout(() => inp.focus(), 80);
+}
+
 /* ================= lock ================= */
 async function hashPin(p) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mf:' + p)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
 function keypadHTML(id) { return `<div id="${id}" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'].map((k) => k === '' ? '<span></span>' : `<button type="button" class="key" data-k="${k}" aria-label="${k === 'del' ? 'Delete' : k}">${k === 'del' ? ic('del', 26) : k}</button>`).join('')}</div>`; }
@@ -334,12 +432,12 @@ function monthCard(k) {
   else { lbl = 'Overspent'; val = money(-st.net, '−'); col = 'var(--rd)'; }
   return { st, lbl, val, col };
 }
-function hookFlower() { const f = $('.flower'); if (f) f.onclick = () => { f.classList.remove('hop'); void f.offsetWidth; f.classList.add('hop'); }; }
+function hookFlower() { const f = $('.flower'); if (f) f.onclick = () => { f.classList.remove('hop'); void f.offsetWidth; f.classList.add('hop'); setTimeout(() => go('#/garden'), 280); }; }
 function renderHome() {
   const keys = monthKeys(); const yr = String(new Date().getFullYear());
   let ti = 0, to = 0; for (const e of E) if (e.date.startsWith(yr)) e.type === 'in' ? (ti += e.amount) : (to += e.amount);
   const now = new Date();
-  const top = `<div class="between" style="align-items:flex-end"><div class="col" style="gap:2px"><span class="muted" style="font-size:14px;font-weight:600">${now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' })}</span><h1 class="title">Hi, ${esc(S.name || 'there')}</h1></div><span class="flower" aria-hidden="true">${flower()}</span></div>`;
+  const top = `<div class="between" style="align-items:flex-end"><div class="col" style="gap:2px"><span class="muted" style="font-size:14px;font-weight:600">${now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' })}</span><h1 class="title">Hi, ${esc(S.name || 'there')}</h1></div><button class="flower" aria-label="Open your garden">${flower()}</button></div>`;
   if (!E.length) {
     app().innerHTML = `<div class="screen" style="min-height:100dvh">${top}<a class="search" href="#/search">${ic('search', 18, 'var(--muted)')}<span>Search entries</span></a>
       <div class="empty" style="flex:1;justify-content:center"><div style="width:180px" aria-hidden="true">${folder('stone', 130, `<span class="lbl" style="font-size:12px">${monthName(curKey())}</span>`, '44%', 18)}</div>
