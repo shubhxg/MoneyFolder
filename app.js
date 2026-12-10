@@ -251,7 +251,7 @@ function renderWelcome() {
 route(/^\/setup$/, () => {
   app().innerHTML = `<form class="screen full" id="setup" style="gap:22px">
     <div class="hdr"><a class="cb" href="#/" aria-label="Back">${ic('back')}</a><span></span><span style="width:44px"></span></div>
-    <h1 class="title">Set up your tracker</h1>
+    <div class="col" style="gap:4px"><span class="muted" style="font-size:14px;font-weight:700">Step 1 of 2</span><h1 class="title">Set up your tracker</h1></div>
     <label class="field"><span>Your name</span><div class="input"><input name="name" required autocomplete="given-name" value="${esc(S.name)}" placeholder="Your name"></div></label>
     <label class="field"><span>Currency</span><div class="input">${ic('globe', 20, 'var(--muted)')}<select name="currency">${['₹', '$', '€', '£', 'AED '].map((c) => `<option ${c === S.currency ? 'selected' : ''} value="${c}">${c.trim()}</option>`).join('')}</select>${ic('chev', 18, 'var(--muted)')}</div></label>
     <label class="field"><span>Monthly spending budget</span><div class="input">${ic('wallet', 20, 'var(--muted)')}<input name="budget" inputmode="numeric" placeholder="Optional, e.g. 25000" value="${S.budget ? S.budget / 100 : ''}"></div></label>
@@ -259,9 +259,53 @@ route(/^\/setup$/, () => {
     <button class="btn" style="margin-top:auto">Continue</button></form>`;
   $('#setup').onsubmit = async (ev) => {
     ev.preventDefault(); const fd = new FormData(ev.target);
-    S.name = fd.get('name').trim(); S.currency = fd.get('currency'); S.budget = Math.round((parseFloat(String(fd.get('budget')).replace(/,/g, '')) || 0) * 100); S.setupDone = true;
-    await saveS(); unlocked = true; go('#/');
+    S.name = fd.get('name').trim(); S.currency = fd.get('currency'); S.budget = Math.round((parseFloat(String(fd.get('budget')).replace(/,/g, '')) || 0) * 100);
+    await saveS(); go('#/setup/stickers');
   };
+});
+
+route(/^\/setup\/stickers$/, () => {
+  const k = curKey();
+  const tip = (icon, text) => `<div class="row" style="gap:12px"><span class="tile" style="width:38px;height:38px;border-radius:12px;background:var(--card);box-shadow:var(--sh-s)">${icon}</span><span style="font-size:15px;font-weight:700;line-height:20px">${text}</span></div>`;
+  app().innerHTML = `<div class="screen full" style="gap:20px">
+    <div class="hdr"><a class="cb" href="#/setup" aria-label="Back">${ic('back')}</a><span></span><span style="width:44px"></span></div>
+    <div class="col" style="gap:4px"><span class="muted" style="font-size:14px;font-weight:700">Step 2 of 2</span><h1 class="title">Make each folder yours</h1>
+      <p class="muted" style="font-size:16px;font-weight:500;line-height:23px;margin-top:4px">Decorate your month folders with pixel stickers. Try it: drag the cat.</p></div>
+    <div style="display:flex;justify-content:center;padding:6px 0">
+      <div class="card mcard demo" id="demo" style="position:relative;width:270px">
+        <div class="between" style="align-items:flex-start"><div class="col" style="gap:2px"><span style="font-size:16px;font-weight:800">${monthName(k)}</span><span class="muted" style="font-size:12px;font-weight:600">Your first folder</span></div>
+          <span class="stk-add pulse" aria-hidden="true">${ic('sticker', 18, 'var(--muted)')}</span></div>
+        ${folder(colorFor(k), 150, '<span class="lbl">This month</span><span class="val num" style="color:var(--folder-lbl)">' + S.currency + '0</span>')}
+        <div class="stk-layer">
+          <span class="stk demo-move" data-demo style="left:30%;top:62%;--rot:-6deg">${stickerSVG('cat', 56)}</span>
+          <span class="stk" data-demo style="left:78%;top:70%;--rot:8deg">${stickerSVG('tomato', 48)}</span>
+          <span class="stk" data-demo style="left:66%;top:44%;--rot:-4deg">${stickerSVG('pineapple', 40)}</span>
+        </div>
+        <span class="demo-finger" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="col" style="gap:14px">
+      ${tip(ic('sticker', 20), 'Tap the sticker button on any folder to add one')}
+      ${tip(ic('drag', 20), 'Drag a sticker to move it around')}
+      ${tip(ic('close', 18, 'var(--ink)', 2), 'Tap a sticker, then ✕ to remove it')}
+    </div>
+    <button class="btn" id="startgo" style="margin-top:auto">Start tracking</button></div>`;
+  const demo = $('#demo');
+  demo.querySelectorAll('[data-demo]').forEach((el) => {
+    let st = null;
+    el.addEventListener('pointerdown', (ev) => {
+      ev.preventDefault(); demo.classList.add('touched'); el.classList.remove('demo-move');
+      st = demo.getBoundingClientRect(); el.setPointerCapture(ev.pointerId); el.classList.add('drag');
+    });
+    el.addEventListener('pointermove', (ev) => {
+      if (!st) return;
+      el.style.left = Math.min(96, Math.max(4, (ev.clientX - st.left) / st.width * 100)) + '%';
+      el.style.top = Math.min(96, Math.max(4, (ev.clientY - st.top) / st.height * 100)) + '%';
+    });
+    const end = () => { st = null; el.classList.remove('drag'); };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  });
+  $('#startgo').onclick = async () => { S.setupDone = true; await saveS(); unlocked = true; go('#/'); };
 });
 
 /* ================= lock ================= */

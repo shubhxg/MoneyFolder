@@ -149,3 +149,15 @@ h1,h2,h3,p{margin:0}
 .stkpick:active{transform:scale(.96)}
 .stkpick:disabled{opacity:.4}
 @media (prefers-reduced-motion:reduce){.stk.sel{animation:none}}
+/* onboarding sticker demo */
+.demo .stk{cursor:grab}
+.demo-move{animation:demoMove 3.6s ease-in-out infinite}
+@keyframes demoMove{0%,12%{left:30%;top:62%;transform:translate(-50%,-50%) rotate(-6deg)}22%{transform:translate(-50%,-50%) rotate(0deg) scale(1.2)}55%{left:58%;top:30%;transform:translate(-50%,-50%) rotate(0deg) scale(1.2)}68%,100%{left:58%;top:30%;transform:translate(-50%,-50%) rotate(-6deg)}}
+.demo-finger{position:absolute;width:30px;height:30px;border-radius:15px;background:rgba(27,27,31,.18);box-shadow:0 0 0 6px rgba(27,27,31,.08);pointer-events:none;left:30%;top:62%;transform:translate(-20%,-10%);animation:demoFinger 3.6s ease-in-out infinite}
+:root[data-theme="dark"] .demo-finger{background:rgba(255,255,255,.22);box-shadow:0 0 0 6px rgba(255,255,255,.08)}
+@keyframes demoFinger{0%{left:30%;top:62%;opacity:0}10%{opacity:1;transform:translate(-20%,-10%) scale(1.15)}18%{transform:translate(-20%,-10%) scale(.9)}55%{left:58%;top:30%;opacity:1;transform:translate(-20%,-10%) scale(.9)}68%{left:58%;top:30%;opacity:0}100%{left:58%;top:30%;opacity:0}}
+.demo.touched .demo-finger{display:none}
+.pulse{position:relative}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:21px;box-shadow:0 0 0 2px var(--g);opacity:0;animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.demo-move,.demo-finger,.pulse::after{animation:none}.demo-finger{display:none}}
