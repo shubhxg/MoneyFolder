@@ -1,0 +1,12 @@
+date,type,amount,category,note
+2026-11-01,in,50000.00,Salary,November pay
+2026-11-02,out,120.00,Café,Corner Café
+2026-11-02,out,50.00,Café,Sweet shop
+2026-11-03,out,300.00,Fuel,Petrol pump
+2026-11-04,out,2000.00,Shopping,Shoes
+2026-11-05,out,90.00,Café,Corner Café
+2026-11-06,out,450.00,Food delivery,Dinner order
+2026-11-07,in,100.00,Friend paid back,Alex
+2026-11-08,out,261.00,Quick commerce,Groceries run
+2026-10-15,out,700.00,Fuel,Petrol pump
+2026-10-20,in,48000.00,Salary,October pay

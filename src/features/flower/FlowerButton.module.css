@@ -1,0 +1,51 @@
+.flower {
+  width: 44px;
+  height: 56px;
+  border: 0;
+  background: none;
+  padding: 0;
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: 50% 100%;
+  animation: sway 3.2s ease-in-out infinite;
+}
+
+.hop {
+  animation:
+    hop 0.6s ease,
+    sway 3.2s ease-in-out 0.6s infinite;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes hop {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  35% {
+    transform: translateY(-10px) rotate(-8deg) scale(1.08);
+  }
+  70% {
+    transform: translateY(0) rotate(6deg);
+  }
+  100% {
+    transform: rotate(-4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flower,
+  .hop {
+    animation: none;
+  }
+}

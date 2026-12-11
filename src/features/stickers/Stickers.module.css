@@ -1,0 +1,181 @@
+/* A white die-cut outline plus a soft drop shadow, like a real sticker. */
+.outlined {
+  filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff)
+    drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18));
+  line-height: 0;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.sticker {
+  --rot: 0deg;
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--rot));
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+  line-height: 0;
+  transition: transform 0.15s ease;
+}
+
+.hit {
+  border: 0;
+  padding: 0;
+  background: none;
+  line-height: 0;
+  touch-action: none;
+  cursor: inherit;
+}
+
+.static {
+  pointer-events: none;
+  cursor: default;
+}
+
+.dragging {
+  transform: translate(-50%, -50%) rotate(0deg) scale(1.25);
+  cursor: grabbing;
+  z-index: 5;
+  transition: none;
+}
+
+.selected {
+  animation: wiggle 0.5s ease;
+  z-index: 4;
+}
+
+.remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  border: 0;
+  padding: 0;
+  background: #1b1b1f;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.addButton {
+  position: relative;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 17px;
+  border: 0;
+  background: var(--soft);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin: -4px -4px 0 0;
+}
+
+.pickerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pick {
+  border: 0;
+  background: var(--soft);
+  border-radius: 20px;
+  padding: 16px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pick:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.pick:disabled {
+  opacity: 0.4;
+}
+
+.pickArt {
+  height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+.hint {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: -6px;
+}
+
+.full {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--rot));
+  }
+  30% {
+    transform: translate(-50%, -50%) rotate(calc(var(--rot) - 8deg)) scale(1.1);
+  }
+  60% {
+    transform: translate(-50%, -50%) rotate(calc(var(--rot) + 6deg)) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selected {
+    animation: none;
+  }
+}
+
+/* Draws attention to the sticker button in onboarding. */
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 21px;
+  box-shadow: 0 0 0 2px var(--green);
+  opacity: 0;
+  animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse::after {
+    animation: none;
+  }
+}

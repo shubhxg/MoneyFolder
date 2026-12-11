@@ -1,0 +1,79 @@
+.profile {
+  width: 100%;
+  border: 0;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+}
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 26px;
+  flex: none;
+  background: var(--folder-blue-front);
+  font-size: 20px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.name {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.meta {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.footer {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.themeOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.themeOption {
+  background: var(--soft);
+  border-radius: var(--radius-card);
+  padding: 0 16px;
+}
+
+.swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex: none;
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.25);
+}
+
+.swatchLight {
+  background: #fff;
+}
+
+.swatchDark {
+  background: #1c1c21;
+}
+
+.swatchSystem {
+  background: linear-gradient(135deg, #fff 50%, #1c1c21 50%);
+}
+
+.pinMessage {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}

@@ -1,0 +1,35 @@
+.screen {
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.top {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.badge {
+  width: 88px;
+  height: 88px;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.keypad {
+  width: 100%;
+  max-width: 320px;
+}

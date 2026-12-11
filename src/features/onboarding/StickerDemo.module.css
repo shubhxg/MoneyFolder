@@ -1,0 +1,118 @@
+.wrap {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.card {
+  position: relative;
+  width: 270px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.amount {
+  color: var(--folder-label);
+}
+
+/* The cat glides across on a loop until the user touches it. */
+.animated {
+  animation: demo-move 3.6s ease-in-out infinite;
+}
+
+.finger {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+  background: rgba(27, 27, 31, 0.18);
+  box-shadow: 0 0 0 6px rgba(27, 27, 31, 0.08);
+  pointer-events: none;
+  left: 30%;
+  top: 62%;
+  transform: translate(-20%, -10%);
+  animation: demo-finger 3.6s ease-in-out infinite;
+}
+
+:global(:root[data-theme='dark']) .finger {
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08);
+}
+
+@keyframes demo-move {
+  0%,
+  12% {
+    left: 30%;
+    top: 62%;
+    transform: translate(-50%, -50%) rotate(-6deg);
+  }
+  22% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1.2);
+  }
+  55% {
+    left: 58%;
+    top: 30%;
+    transform: translate(-50%, -50%) rotate(0deg) scale(1.2);
+  }
+  68%,
+  100% {
+    left: 58%;
+    top: 30%;
+    transform: translate(-50%, -50%) rotate(-6deg);
+  }
+}
+
+@keyframes demo-finger {
+  0% {
+    left: 30%;
+    top: 62%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-20%, -10%) scale(1.15);
+  }
+  18% {
+    transform: translate(-20%, -10%) scale(0.9);
+  }
+  55% {
+    left: 58%;
+    top: 30%;
+    opacity: 1;
+    transform: translate(-20%, -10%) scale(0.9);
+  }
+  68%,
+  100% {
+    left: 58%;
+    top: 30%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated {
+    animation: none;
+  }
+  .finger {
+    display: none;
+  }
+}

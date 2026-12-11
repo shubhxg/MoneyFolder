@@ -1,0 +1,77 @@
+.hero {
+  position: relative;
+}
+
+.heroLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--folder-label);
+}
+
+.heroValue {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.flowLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.flowValue {
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.in {
+  color: var(--green);
+}
+
+.out {
+  color: var(--red);
+}
+
+.dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inDot {
+  background: var(--green-bg);
+}
+
+.outDot {
+  background: var(--red-bg);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.sectionLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.menu {
+  background: var(--soft);
+  border-radius: var(--radius-card);
+  padding: 0 16px;
+}
+
+.menuStickers {
+  display: flex;
+  gap: 2px;
+}

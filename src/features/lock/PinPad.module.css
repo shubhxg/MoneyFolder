@@ -1,0 +1,29 @@
+.dots {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--grab);
+}
+
+.filled {
+  background: var(--ink);
+}
+
+.shake {
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}

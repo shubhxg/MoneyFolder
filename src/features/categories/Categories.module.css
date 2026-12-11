@@ -1,0 +1,52 @@
+.tile {
+  border: 0;
+  background: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.tileIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  background: var(--soft);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.small .tileIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+}
+
+.selected .tileIcon {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.tileName {
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 15px;
+}
+
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 18px;
+  column-gap: 8px;
+}
+
+.grid5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
