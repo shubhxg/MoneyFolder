@@ -36,6 +36,7 @@ npm run dev        # http://localhost:3000
 | `npm run format`    | Prettier, writes changes (`format:check` only checks)         |
 | `npm test`          | Unit tests (Vitest)                                           |
 | `npm run test:e2e`  | End-to-end tests against `out/` (run `npm run build` first)   |
+| `npm run icons`     | Renders the PNG app icons from the SVGs in `assets/icon`      |
 | `npm run check`     | Typecheck, lint, format check, unit tests and build in one go |
 
 The first time you run the end-to-end tests, install the browser with `npx playwright install chromium`.
@@ -64,7 +65,9 @@ src/
 ├── styles/globals.css   Design tokens (colours, shadows, radii) for light and dark
 └── types/               Domain types (Entry, Category, Settings, Sticker)
 e2e/                     Playwright journey through the whole app
-public/                  Icons and the service worker
+assets/icon/             SVG sources for the app icons (light, dark, Android maskable)
+scripts/                 Small dev scripts (rendering icons)
+public/                  Rendered icons and the service worker
 ```
 
 ### How the layers depend on each other
@@ -103,6 +106,10 @@ The data format is unchanged from v1, so people who already use the app keep eve
 | Service worker cache          | `money-folders-v9`. Activating it removes v1's cache                      |
 
 If you ever change the stored shapes, bump `DB_VERSION` in `src/lib/db/database.ts` and migrate in `onupgradeneeded`.
+
+## App icon
+
+There is a light and a dark home-screen icon. iOS can't switch a web app's icon after it is added, so the app points `apple-touch-icon` at the version that matches the phone's appearance (light or dark mode) and iOS keeps whichever is current when you tap **Add to Home Screen**. To change an icon, edit the SVG in `assets/icon` and run `npm run icons` (uses Playwright's Chromium: `npx playwright install chromium` once).
 
 ## Deploying on Vercel
 

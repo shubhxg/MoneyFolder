@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { AppGate } from '@/features/shell/AppGate';
 import { ServiceWorkerRegistrar } from '@/components/layout/ServiceWorkerRegistrar';
-import { APP } from '@/config/app';
+import { APP, APP_ICONS } from '@/config/app';
 import { AppProviders } from '@/state/AppProviders';
 import { THEME_BOOT_SCRIPT, THEME_COLORS } from '@/state/theme/theme';
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: APP.shortName, statusBarStyle: 'default' },
   icons: {
     icon: [{ url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
-    apple: '/icons/apple-touch-icon.png',
+    apple: APP_ICONS.appleTouch.light,
   },
   formatDetection: { telephone: false },
 };

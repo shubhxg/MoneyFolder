@@ -1,0 +1,12 @@
+<!-- Android maskable icon: the light icon scaled into the safe zone. Run `npm run icons` after editing. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3FB"/><stop offset="1" stop-color="#DCE7F7"/></linearGradient></defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+<g transform="translate(112.64 116.6) scale(0.78)">
+  <path d="M232 300 q0-36 36-36 h150 q24 0 36 20 l18 30 h284 q36 0 36 36 v380 q0 36-36 36 H268 q-36 0-36-36 Z" fill="#A8C2EA"/>
+  <rect x="282" y="330" width="460" height="150" rx="22" fill="#F4F7FC"/>
+  <path d="M232 432 h524 q36 0 36 36 v262 q0 36-36 36 H268 q-36 0-36-36 Z" fill="#FFFFFF"/>
+  <rect x="290" y="600" width="130" height="30" rx="15" fill="#AEBFDA"/>
+  <rect x="290" y="660" width="230" height="38" rx="19" fill="#1F8A50"/>
+</g>
+</svg>

@@ -1,3 +1,4 @@
+import { APP_ICONS } from '@/config/app';
 import { THEME_STORAGE_KEY } from '@/config/settings';
 import type { ThemePreference } from '@/types';
 
@@ -23,6 +24,19 @@ export function applyTheme(preference: ThemePreference): void {
   } catch {
     // Storage can be blocked (e.g. private mode); the theme still applies for this session.
   }
+}
+
+/**
+ * Points the home-screen icon at the version matching the phone's appearance.
+ * iOS can't switch a web app's icon later, so it keeps whichever one is current when the
+ * user taps "Add to Home Screen". This follows the phone, not the in-app theme setting,
+ * because the icon sits on the phone's home screen.
+ */
+export function applyHomeScreenIcon(): void {
+  const href = APP_ICONS.appleTouch[systemPrefersDark() ? 'dark' : 'light'];
+  document
+    .querySelectorAll('link[rel="apple-touch-icon"]')
+    .forEach((link) => link.setAttribute('href', href));
 }
 
 export function watchSystemTheme(onChange: () => void): () => void {
