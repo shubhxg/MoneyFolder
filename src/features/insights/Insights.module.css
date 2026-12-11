@@ -1,0 +1,157 @@
+.h2 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  align-items: end;
+}
+
+.barButton {
+  border: 0;
+  background: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.barValue {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.barValueOver {
+  color: var(--red-deep);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 110px;
+}
+
+.bar {
+  width: 13px;
+  border-radius: 6px 6px 3px 3px;
+}
+
+.barIn {
+  background: var(--chart-in);
+}
+
+.barOut {
+  background: var(--chart-out);
+}
+
+.barOver {
+  background: var(--chart-out-over);
+}
+
+.monthLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.monthSelected {
+  font-weight: 800;
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.link {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.categoryHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.categoryName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.share {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Locked state */
+.locked {
+  padding: 26px 20px;
+}
+
+.lockedIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 30px;
+  background: var(--soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.progressStep {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--track);
+}
+
+.progressDone {
+  background: var(--ink);
+}

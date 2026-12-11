@@ -1,0 +1,104 @@
+.screen {
+  gap: 20px;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0 4px;
+}
+
+.icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.amount {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.in {
+  color: var(--green);
+}
+
+.out {
+  color: var(--red);
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.badgeIn {
+  background: var(--green-bg);
+  color: var(--green-deep);
+}
+
+.badgeOut {
+  background: var(--red-bg);
+  color: var(--red-deep);
+}
+
+.details {
+  padding: 0 18px;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  color: var(--muted);
+}
+
+.detail + .detail {
+  box-shadow: inset 0 1px 0 var(--line);
+}
+
+.detailLabel {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.detailValue {
+  margin-left: auto;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: right;
+  color: var(--ink);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

@@ -1,0 +1,36 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 24px 20px;
+}
+
+.grow {
+  flex: 1;
+  justify-content: center;
+}
+
+.icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.body {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--muted);
+}

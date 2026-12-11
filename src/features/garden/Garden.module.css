@@ -1,0 +1,272 @@
+.sky {
+  --card-surface: var(--sky);
+  background: var(--sky);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 6px;
+  column-gap: 2px;
+  align-items: end;
+}
+
+.weekday {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+}
+
+.plot {
+  border: 0;
+  background: none;
+  padding: 4px 0 2px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--muted);
+}
+
+.plot:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.plot:disabled {
+  cursor: default;
+}
+
+.plant {
+  height: 43px;
+  display: flex;
+  align-items: flex-end;
+  transform-origin: 50% 100%;
+}
+
+.day {
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.today {
+  box-shadow: 0 0 0 2px var(--green);
+  color: var(--ink);
+}
+
+.today .day {
+  font-weight: 800;
+}
+
+.today .plant {
+  animation: grow 2.4s ease-in-out infinite;
+}
+
+/* Onboarding: plants pop up one by one. */
+.popIn .plant {
+  animation: pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  animation-delay: calc(var(--i) * 140ms + 200ms);
+}
+
+.popIn .today .plant {
+  animation:
+    pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both 1.2s,
+    grow 2.4s ease-in-out 1.8s infinite;
+}
+
+.ladder {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.rung {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+@keyframes grow {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .today .plant,
+  .popIn .plant,
+  .popIn .today .plant {
+    animation: none;
+  }
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.h2 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.small {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.monthCard {
+  padding: 16px 12px 14px;
+}
+
+.todayCard {
+  width: 100%;
+  border: 0;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+}
+
+.todayTitle {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.todayText {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.legendText {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.legendKey {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.legendKeys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Day sheet */
+.dayHead {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.more {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.dayDate {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.dayTitle {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.daySub {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.spentRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.of {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.green {
+  color: var(--green);
+}
+
+.red {
+  color: var(--red);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Setup */
+.setupArt {
+  padding: 26px 16px 18px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+}
+
+.setupTitle {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  line-height: 34px;
+}
+
+.setupLead {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 23px;
+  color: var(--muted);
+}
+
+.setupScreen {
+  gap: 22px;
+}
+
+.bottom {
+  margin-top: auto;
+}

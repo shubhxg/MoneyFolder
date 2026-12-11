@@ -1,0 +1,209 @@
+/*
+ * Design tokens and base styles.
+ * Components use CSS Modules; only tokens, resets and a few shared keyframes live here.
+ */
+
+:root {
+  /* surfaces & text */
+  --bg: #f4f4f6;
+  --card: #ffffff;
+  --ink: #1b1b1f;
+  --on-ink: #ffffff;
+  --muted: #6e6e78;
+  --faint: #9a9aa3;
+  --faint-2: #b4b4bc;
+  --tab: #8a8a93;
+  --fill: #eaeaee;
+  --soft: #f2f2f5;
+  --line: #f0f0f3;
+  --track: #e4e4e9;
+  --grab: #dadae0;
+  --paper: #ffffff;
+  --toast: #1b1b1f;
+  --dim: rgba(20, 20, 28, 0.32);
+  --folder-label: #55555e;
+
+  /* money in / out */
+  --green: #1f8a50;
+  --green-bg: #e6f4ec;
+  --green-deep: #17673c;
+  --red: #c93434;
+  --red-bg: #fbeaea;
+  --red-deep: #a82626;
+
+  /* folder pastels: front / back */
+  --folder-blue-front: #e3ecf9;
+  --folder-blue-back: #ccdcf3;
+  --folder-sand-front: #f6edcf;
+  --folder-sand-back: #eadba6;
+  --folder-sage-front: #e2efe5;
+  --folder-sage-back: #c9e0d0;
+  --folder-rose-front: #f8e6e3;
+  --folder-rose-back: #efcfca;
+  --folder-lilac-front: #ece8f7;
+  --folder-lilac-back: #d9d2f0;
+  --folder-stone-front: #efeeec;
+  --folder-stone-back: #dfddd9;
+
+  /* garden */
+  --sky: #eef6ef;
+  --soil: #c89b6a;
+
+  /* charts */
+  --chart-in: #9fd6b8;
+  --chart-out: #f0a9a5;
+  --chart-out-over: #e0625d;
+
+  /* elevation */
+  --shadow: 0 1px 2px rgba(17, 17, 26, 0.04), 0 8px 24px rgba(17, 17, 26, 0.05);
+  --shadow-small: 0 1px 2px rgba(17, 17, 26, 0.05), 0 4px 12px rgba(17, 17, 26, 0.05);
+  --shadow-float: 0 1px 2px rgba(17, 17, 26, 0.04), 0 10px 30px rgba(17, 17, 26, 0.08);
+
+  /* shape & layout */
+  --radius-card: 20px;
+  --radius-input: 16px;
+  --screen-max: 480px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  --font: 'Nunito Variable', system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #111114;
+  --card: #1c1c21;
+  --ink: #f2f2f5;
+  --on-ink: #111114;
+  --muted: #a3a3ad;
+  --faint: #74747e;
+  --faint-2: #55555e;
+  --tab: #7c7c86;
+  --fill: #25252b;
+  --soft: #25252b;
+  --line: #2a2a30;
+  --track: #2e2e35;
+  --grab: #3a3a42;
+  --paper: #46464e;
+  --toast: #2c2c33;
+  --dim: rgba(0, 0, 0, 0.6);
+  --folder-label: #c9c9d1;
+
+  --green: #4cc384;
+  --green-bg: #17352a;
+  --green-deep: #7adba5;
+  --red: #f2665f;
+  --red-bg: #3c1e1e;
+  --red-deep: #ff948e;
+
+  --folder-blue-front: #28344a;
+  --folder-blue-back: #33425d;
+  --folder-sand-front: #3b3527;
+  --folder-sand-back: #4b432f;
+  --folder-sage-front: #22362b;
+  --folder-sage-back: #2d4638;
+  --folder-rose-front: #3e2b2a;
+  --folder-rose-back: #4f3735;
+  --folder-lilac-front: #2f2b43;
+  --folder-lilac-back: #3b3656;
+  --folder-stone-front: #2b2b30;
+  --folder-stone-back: #38383e;
+
+  --sky: #18231d;
+  --soil: #8c6a47;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-small: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 30px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+  transition: background-color 0.2s;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Pixel art must stay crisp at any size. */
+.pixelated {
+  image-rendering: pixelated;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,4 +1,25 @@
-*.csv
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# testing
+coverage/
+
+# misc
 .DS_Store
-.netlify
-node_modules
+*.pem
+.env*.local
+.vercel
+
+# never commit bank exports (the e2e fixture is made-up data)
+*.csv
+!e2e/fixtures/*.csv
+
+# Playwright
+/test-results
+/playwright-report

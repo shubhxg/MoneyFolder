@@ -1,0 +1,167 @@
+/* Shared */
+.step {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.lead {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 23px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.note {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.bottom {
+  margin-top: auto;
+}
+
+.gap22 {
+  gap: 22px;
+}
+
+.gap20 {
+  gap: 20px;
+}
+
+.gap18 {
+  gap: 18px;
+}
+
+/* Welcome */
+.welcome {
+  align-items: center;
+  gap: 34px;
+  padding-top: calc(var(--safe-top) + 70px);
+}
+
+.stack {
+  position: relative;
+  width: 260px;
+  height: 230px;
+}
+
+.stackBack,
+.stackMiddle,
+.stackFront {
+  position: absolute;
+}
+
+.stackBack {
+  left: 0;
+  top: 0;
+  width: 200px;
+  transform: rotate(-6deg);
+}
+
+.stackMiddle {
+  left: 50px;
+  top: 40px;
+  width: 200px;
+  transform: rotate(4deg);
+}
+
+.stackFront {
+  left: 24px;
+  top: 80px;
+  width: 210px;
+}
+
+.welcomeTitle {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 38px;
+}
+
+.welcomeLead {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.welcomeActions {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.privacy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Tips */
+.tip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+/* Garden step */
+.weekCard {
+  padding: 16px 10px 12px;
+}
+
+.caption {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.ladderTitle {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.limitTitle {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.limitMeta {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.flowerHint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.flowerHint > span {
+  line-height: 0;
+  flex: none;
+}

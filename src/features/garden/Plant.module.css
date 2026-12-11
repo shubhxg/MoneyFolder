@@ -1,0 +1,33 @@
+.soil {
+  display: block;
+  width: 36px;
+  height: 6px;
+  border-radius: 3px 3px 2px 2px;
+  background: var(--soil);
+}
+
+.pot {
+  width: 56px;
+  height: 64px;
+  border-radius: 16px;
+  background: var(--sky);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 6px;
+  flex: none;
+}
+
+.potLarge {
+  width: 84px;
+  height: 96px;
+  border-radius: 22px;
+  padding-bottom: 10px;
+}
+
+.potted {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

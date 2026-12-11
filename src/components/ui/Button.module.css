@@ -1,0 +1,54 @@
+.button {
+  height: 56px;
+  border-radius: 28px;
+  border: 0;
+  padding: 0 22px;
+  font-size: 16px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: transform 0.1s ease;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.block {
+  width: 100%;
+}
+
+.primary {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.secondary {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-small);
+}
+
+.soft {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.danger {
+  background: var(--red);
+  color: #fff;
+}
+
+.dangerText {
+  background: none;
+  color: var(--red);
+}
+
+.button:disabled {
+  background: var(--track);
+  color: var(--muted);
+  box-shadow: none;
+}

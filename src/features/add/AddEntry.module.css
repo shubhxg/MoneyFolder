@@ -1,0 +1,95 @@
+.screen {
+  gap: 14px;
+}
+
+.amountBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 0;
+}
+
+.amount {
+  font-size: 54px;
+  font-weight: 800;
+  letter-spacing: -1.4px;
+  line-height: 64px;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  color: var(--faint-2);
+}
+
+.out {
+  color: var(--red);
+}
+
+.in {
+  color: var(--green);
+}
+
+.hint {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.details {
+  display: flex;
+  gap: 10px;
+}
+
+.input {
+  height: 52px;
+  border-radius: var(--radius-input);
+  background: var(--card);
+  box-shadow:
+    0 1px 2px rgba(17, 17, 26, 0.04),
+    0 6px 18px rgba(17, 17, 26, 0.04);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  color: var(--muted);
+}
+
+.note {
+  flex: 1;
+  min-width: 0;
+}
+
+.note input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  outline: none;
+}
+
+.date {
+  position: relative;
+}
+
+.dateLabel {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+/* The native picker sits invisibly on top so a tap opens the iOS date wheel. */
+.date input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+}
+
+.keypad {
+  margin-top: auto;
+}

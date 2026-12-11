@@ -1,0 +1,27 @@
+.card {
+  /* Feature styles can set --card-surface to tint a card without fighting selector order. */
+  background: var(--card-surface, var(--card));
+  color: var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.padded {
+  padding: 16px 18px;
+}
+
+.list {
+  padding: 2px 16px;
+}
+
+.rows {
+  padding: 0 16px;
+}
+
+.compact {
+  padding: 14px 16px;
+}
+
+.roomy {
+  padding: 18px;
+}

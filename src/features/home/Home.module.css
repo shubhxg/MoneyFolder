@@ -1,0 +1,240 @@
+.screen {
+  min-height: 100dvh;
+}
+
+.date {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.caption {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Year summary */
+.yearLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.yearValue {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.in {
+  color: var(--green);
+}
+
+.inDot {
+  background: var(--green-bg);
+}
+
+.out {
+  color: var(--red);
+}
+
+.outDot {
+  background: var(--red-bg);
+}
+
+/* View toggle */
+.toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--muted);
+}
+
+.toggleOn {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-small);
+}
+
+/* Grid card */
+.card {
+  position: relative;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Stretched link: the whole card opens the month, while the sticker controls sit above it. */
+.cardLink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.cardBody {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.cardBody button {
+  pointer-events: auto;
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.monthName {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* List row */
+.listRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.listRow + .listRow {
+  box-shadow: inset 0 1px 0 var(--line);
+}
+
+.miniFolder {
+  position: relative;
+  width: 46px;
+  height: 40px;
+  flex: none;
+}
+
+.miniTab,
+.miniBack,
+.miniFront {
+  position: absolute;
+}
+
+.miniTab {
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 10px;
+  border-radius: 4px 5px 0 0;
+}
+
+.miniBack {
+  top: 5px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 0 8px 8px 8px;
+}
+
+.miniFront {
+  top: 12px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 0 8px 8px 8px;
+}
+
+.listText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.listMeta {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.listTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.listCaption {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.listAmount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.amount {
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.miniStickers {
+  display: flex;
+  gap: 2px;
+}
+
+/* Empty state */
+.emptyFolder {
+  width: 180px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}

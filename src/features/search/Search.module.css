@@ -1,0 +1,46 @@
+.cancel {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.empty {
+  padding-top: 60px;
+}
+
+.count {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.months {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.total {
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.in {
+  color: var(--green);
+}
+
+.out {
+  color: var(--red);
+}
+
+.more {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}

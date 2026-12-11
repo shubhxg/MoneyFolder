@@ -1,0 +1,33 @@
+.note {
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.bottom {
+  margin-top: auto;
+}
+
+.radio {
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--track);
+}
+
+.radioOn {
+  background: var(--ink);
+}
+
+.radioOn::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--on-ink);
+}
