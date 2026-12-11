@@ -183,3 +183,8 @@ button.flower{border:0;background:none;padding:0}
 .plot.today .pl{animation:grow 2.4s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes grow{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.plot.today .pl{animation:none}}
+/* onboarding garden: plants pop up one by one */
+.ob-week .plot .pl{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i) * 140ms + 200ms);transform-origin:50% 100%}
+.ob-week .plot.today .pl{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both 1.2s,grow 2.4s ease-in-out 1.8s infinite}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.ob-week .plot .pl,.ob-week .plot.today .pl{animation:none}}

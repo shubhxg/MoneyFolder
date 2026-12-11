@@ -251,7 +251,7 @@ function renderWelcome() {
 route(/^\/setup$/, () => {
   app().innerHTML = `<form class="screen full" id="setup" style="gap:22px">
     <div class="hdr"><a class="cb" href="#/" aria-label="Back">${ic('back')}</a><span></span><span style="width:44px"></span></div>
-    <div class="col" style="gap:4px"><span class="muted" style="font-size:14px;font-weight:700">Step 1 of 2</span><h1 class="title">Set up your tracker</h1></div>
+    <div class="col" style="gap:4px"><span class="muted" style="font-size:14px;font-weight:700">Step 1 of 3</span><h1 class="title">Set up your tracker</h1></div>
     <label class="field"><span>Your name</span><div class="input"><input name="name" required autocomplete="given-name" value="${esc(S.name)}" placeholder="Your name"></div></label>
     <label class="field"><span>Currency</span><div class="input">${ic('globe', 20, 'var(--muted)')}<select name="currency">${['₹', '$', '€', '£', 'AED '].map((c) => `<option ${c === S.currency ? 'selected' : ''} value="${c}">${c.trim()}</option>`).join('')}</select>${ic('chev', 18, 'var(--muted)')}</div></label>
     <label class="field"><span>Monthly spending budget</span><div class="input">${ic('wallet', 20, 'var(--muted)')}<input name="budget" inputmode="numeric" placeholder="Optional, e.g. 25000" value="${S.budget ? S.budget / 100 : ''}"></div></label>
@@ -269,7 +269,7 @@ route(/^\/setup\/stickers$/, () => {
   const tip = (icon, text) => `<div class="row" style="gap:12px"><span class="tile" style="width:38px;height:38px;border-radius:12px;background:var(--card);box-shadow:var(--sh-s)">${icon}</span><span style="font-size:15px;font-weight:700;line-height:20px">${text}</span></div>`;
   app().innerHTML = `<div class="screen full" style="gap:20px">
     <div class="hdr"><a class="cb" href="#/setup" aria-label="Back">${ic('back')}</a><span></span><span style="width:44px"></span></div>
-    <div class="col" style="gap:4px"><span class="muted" style="font-size:14px;font-weight:700">Step 2 of 2</span><h1 class="title">Make each folder yours</h1>
+    <div class="col" style="gap:4px"><span class="muted" style="font-size:14px;font-weight:700">Step 2 of 3</span><h1 class="title">Make each folder yours</h1>
       <p class="muted" style="font-size:16px;font-weight:500;line-height:23px;margin-top:4px">Decorate your month folders with pixel stickers. Try it: drag the cat.</p></div>
     <div style="display:flex;justify-content:center;padding:6px 0">
       <div class="card mcard demo" id="demo" style="position:relative;width:270px">
@@ -289,7 +289,7 @@ route(/^\/setup\/stickers$/, () => {
       ${tip(ic('drag', 20), 'Drag a sticker to move it around')}
       ${tip(ic('close', 18, 'var(--ink)', 2), 'Tap a sticker, then ✕ to remove it')}
     </div>
-    <button class="btn" id="startgo" style="margin-top:auto">Start tracking</button></div>`;
+    <a class="btn" href="#/setup/garden" style="margin-top:auto">Next</a></div>`;
   const demo = $('#demo');
   demo.querySelectorAll('[data-demo]').forEach((el) => {
     let st = null;
@@ -305,7 +305,32 @@ route(/^\/setup\/stickers$/, () => {
     const end = () => { st = null; el.classList.remove('drag'); };
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   });
-  $('#startgo').onclick = async () => { S.setupDone = true; await saveS(); unlocked = true; go('#/'); };
+});
+route(/^\/setup\/garden$/, () => {
+  const k = curKey(); const days = daysIn(k);
+  const week = [['daisy', 'Mon'], ['tulip', 'Tue'], ['sunflower', 'Wed'], ['wilted', 'Thu'], ['daisy', 'Fri'], ['tulip', 'Sat'], ['sprout', 'Today']];
+  const ladder = ['daisy', 'tulip', 'sunflower', 'lavender', 'golden'];
+  const perDay = (p) => `${S.currency}${Math.round(p / 100 / days).toLocaleString('en-IN')}`;
+  app().innerHTML = `<div class="screen full" style="gap:18px">
+    <div class="hdr"><a class="cb" href="#/setup/stickers" aria-label="Back">${ic('back')}</a><span></span><span style="width:44px"></span></div>
+    <div class="col" style="gap:4px"><span class="muted" style="font-size:14px;font-weight:700">Step 3 of 3</span><h1 class="title">Grow a money garden</h1>
+      <p class="muted" style="font-size:16px;font-weight:500;line-height:23px;margin-top:4px">Every day you spend less than your daily limit, a pixel flower blooms. Go over and it wilts.</p></div>
+    <div class="card garden col" style="padding:16px 10px 12px;gap:8px">
+      <div class="ggrid ob-week">${week.map(([p, d], i) => `<div class="plot ${d === 'Today' ? 'today' : ''}" style="--i:${i}"><span class="pl">${plantSVG(p, 32)}</span><i class="soil"></i><b>${d}</b></div>`).join('')}</div>
+      <p class="small muted" style="text-align:center;font-weight:700">Thursday went over the limit, so it wilted</p>
+    </div>
+    <div class="card col" style="padding:14px 16px;gap:10px"><b style="font-size:15px">Keep a streak going for rarer flowers</b>
+      <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px">${ladder.map((p, i) => `<div class="col" style="align-items:center;gap:4px">${plantSVG(p, 28)}<span class="muted" style="font-size:11px;font-weight:700">${i === 4 ? '5+ days' : i + 1 + (i ? ' days' : ' day')}</span></div>`).join('')}</div></div>
+    ${S.budget ? `<div class="card row" style="padding:14px 16px;gap:12px"><span class="tile" style="width:38px;height:38px;border-radius:12px;background:var(--gbg)">${ic('wallet', 18, 'var(--g)')}</span><span class="col" style="flex:1"><b style="font-size:15px">Your daily limit: ${perDay(S.budget)}</b><span class="emeta" style="white-space:normal">${money(S.budget)} budget ÷ ${days} days in ${monthName(k)}</span></span></div>`
+      : `<label class="field"><span>Monthly budget (sets your daily limit)</span><div class="input">${ic('wallet', 20, 'var(--muted)')}<input id="obb" inputmode="numeric" placeholder="e.g. 25000"></div><b id="obper" class="small muted">Optional. You can set it later in the garden.</b></label>`}
+    <div class="row small muted" style="gap:8px;font-weight:700"><span style="line-height:0;flex:none">${flower().replace('width="34" height="53"', 'width="16" height="25"')}</span>Tap the flower on Home to visit your garden anytime</div>
+    <button class="btn" id="startgo" style="margin-top:auto">Start tracking</button></div>`;
+  const inp = $('#obb');
+  if (inp) inp.oninput = () => { const v = parseFloat(inp.value.replace(/[^\d.]/g, '')) || 0; const o = $('#obper'); o.textContent = v > 0 ? `That’s ${perDay(v * 100)} a day in ${monthName(k)}` : 'Optional. You can set it later in the garden.'; o.style.color = v > 0 ? 'var(--g)' : ''; };
+  $('#startgo').onclick = async () => {
+    if (inp) { const v = parseFloat(inp.value.replace(/[^\d.]/g, '')) || 0; if (v > 0) S.budget = Math.round(v * 100); }
+    S.setupDone = true; await saveS(); unlocked = true; go('#/');
+  };
 });
 
 /* ================= pixel garden ================= */
