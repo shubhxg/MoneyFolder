@@ -4,6 +4,28 @@ A home-screen expense tracker for iPhone. Every month gets its own folder, money
 
 Everything is stored on the phone (IndexedDB). There is no server and no account.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home.png" width="240" alt="Home: a folder for every month, with pixel stickers"><br><sub>Home: a folder per month</sub></td>
+    <td align="center"><img src="docs/screenshots/month.png" width="240" alt="A month: money in and out, entries by day"><br><sub>A month, entries by day</sub></td>
+    <td align="center"><img src="docs/screenshots/add.png" width="240" alt="Adding an entry with the keypad"><br><sub>Add an entry</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/garden.png" width="240" alt="Pixel garden: a flower for every day under the daily limit"><br><sub>Pixel garden</sub></td>
+    <td align="center"><img src="docs/screenshots/insights.png" width="240" alt="Insights: six months of money in and out, top categories"><br><sub>Insights</sub></td>
+    <td align="center"><img src="docs/screenshots/fd.png" width="240" alt="Fixed deposit: money put aside, kept apart from the months"><br><sub>Fixed deposit</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home-dark.png" width="240" alt="Home in dark mode"><br><sub>Dark mode</sub></td>
+    <td align="center"><img src="docs/screenshots/garden-dark.png" width="240" alt="Garden in dark mode"><br><sub>Garden, dark</sub></td>
+    <td align="center"><img src="docs/screenshots/welcome.png" width="240" alt="Welcome screen"><br><sub>Welcome</sub></td>
+  </tr>
+</table>
+
+<sub>Screenshots use made-up demo data.</sub>
+
 ## Tech stack
 
 | Area      | Choice                                                                        |
@@ -65,6 +87,7 @@ src/
 ├── styles/globals.css   Design tokens (colours, shadows, radii) for light and dark
 └── types/               Domain types (Entry, Category, Settings, Sticker)
 e2e/                     Playwright journey through the whole app
+docs/screenshots/        Screenshots used in this README
 assets/icon/             SVG sources for the app icons (light, dark, Android maskable)
 scripts/                 Small dev scripts (rendering icons)
 public/                  Rendered icons and the service worker
