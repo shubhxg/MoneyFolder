@@ -1,5 +1,5 @@
 import { DEFAULT_SETTINGS } from '@/config/settings';
-import type { Category, Entry, MonthKey, Settings, Sticker, StickerMap } from '@/types';
+import type { Category, Deposit, Entry, MonthKey, Settings, Sticker, StickerMap } from '@/types';
 
 /** In-memory copy of everything persisted in IndexedDB. */
 export interface DataState {
@@ -7,6 +7,7 @@ export interface DataState {
   categories: Category[];
   settings: Settings;
   stickers: StickerMap;
+  deposits: Deposit[];
 }
 
 export const EMPTY_DATA: DataState = {
@@ -14,6 +15,7 @@ export const EMPTY_DATA: DataState = {
   categories: [],
   settings: DEFAULT_SETTINGS,
   stickers: {},
+  deposits: [],
 };
 
 export type DataAction =
@@ -25,7 +27,9 @@ export type DataAction =
   | { type: 'categories/add'; categories: Category[] }
   | { type: 'category/remove'; id: string }
   | { type: 'settings/update'; patch: Partial<Settings> }
-  | { type: 'stickers/set'; month: MonthKey; stickers: Sticker[] };
+  | { type: 'stickers/set'; month: MonthKey; stickers: Sticker[] }
+  | { type: 'deposit/upsert'; deposit: Deposit }
+  | { type: 'deposit/remove'; id: string };
 
 const upsert = <T extends { id: string }>(list: readonly T[], item: T): T[] => {
   const index = list.findIndex((x) => x.id === item.id);
@@ -54,6 +58,10 @@ export function dataReducer(state: DataState, action: DataAction): DataState {
       return { ...state, categories: state.categories.filter((c) => c.id !== action.id) };
     case 'settings/update':
       return { ...state, settings: { ...state.settings, ...action.patch } };
+    case 'deposit/upsert':
+      return { ...state, deposits: upsert(state.deposits, action.deposit) };
+    case 'deposit/remove':
+      return { ...state, deposits: state.deposits.filter((d) => d.id !== action.id) };
     case 'stickers/set': {
       const stickers = { ...state.stickers };
       if (action.stickers.length) stickers[action.month] = action.stickers;

@@ -86,3 +86,13 @@ export type PlantKind =
 
 /** An entry type, or both. Used by list filters. */
 export type TypeFilter = 'all' | EntryType;
+
+/** Money put into a fixed deposit. Kept apart from entries: it never counts as money in or out. */
+export interface Deposit {
+  id: string;
+  amount: Paise;
+  date: DayKey;
+  /** Bank or FD name, optional. */
+  note: string;
+  createdAt: string;
+}

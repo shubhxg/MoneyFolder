@@ -50,7 +50,7 @@ src/
 │   ├── layout.tsx       Fonts, metadata, theme boot script, providers, AppGate
 │   └── manifest.ts      Web app manifest
 ├── features/            One folder per screen or capability
-│   ├── home/  month/  add/  entry/  search/  insights/  budgets/
+│   ├── home/  month/  add/  entry/  search/  insights/  budgets/  fd/
 │   ├── settings/  categories/  export/  garden/  onboarding/  lock/
 │   ├── stickers/  entries/  flower/        (shared by several screens)
 │   └── shell/           AppGate: loading, onboarding redirect, PIN lock
@@ -98,12 +98,12 @@ Imports only point to the right. `lib/` never imports React, so all money, date,
 
 The data format is unchanged from v1, so people who already use the app keep everything when this version is deployed to the same domain.
 
-| Where                         | What                                                                      |
-| ----------------------------- | ------------------------------------------------------------------------- |
-| IndexedDB `money-folders`, v1 | Stores `entries`, `categories`, and `kv` (keys `settings` and `stickers`) |
-| `localStorage['mf-theme']`    | Theme choice, read before first paint so dark mode never flashes          |
-| PIN                           | Only a SHA-256 hash is stored (`'mf:' + pin`)                             |
-| Service worker cache          | `money-folders-v9`. Activating it removes v1's cache                      |
+| Where                         | What                                                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------- |
+| IndexedDB `money-folders`, v2 | Stores `entries`, `categories`, `kv` (keys `settings` and `stickers`), and `deposits` (FD, added in v2) |
+| `localStorage['mf-theme']`    | Theme choice, read before first paint so dark mode never flashes                                        |
+| PIN                           | Only a SHA-256 hash is stored (`'mf:' + pin`)                                                           |
+| Service worker cache          | `money-folders-v9`. Activating it removes v1's cache                                                    |
 
 If you ever change the stored shapes, bump `DB_VERSION` in `src/lib/db/database.ts` and migrate in `onupgradeneeded`.
 

@@ -6,6 +6,7 @@ import { Screen } from '@/components/ui/Screen';
 import { SearchLink } from '@/components/ui/SearchField';
 import { Row } from '@/components/ui/Stack';
 import { ROUTES } from '@/config/routes';
+import { FdHomeCard } from '@/features/fd/FdHomeCard';
 import { AddStickerSheet } from '@/features/stickers/AddStickerSheet';
 import { summarizeMonth } from '@/features/month/summary';
 import { currentMonthKey } from '@/lib/dates';
@@ -21,7 +22,7 @@ import { YearSummary } from './YearSummary';
 import styles from './Home.module.css';
 
 export function HomeScreen() {
-  const { entries, settings, stickers } = useData();
+  const { entries, settings, stickers, deposits } = useData();
   const { updateSettings } = useDataActions();
   const [stickerMonth, setStickerMonth] = useState<MonthKey | null>(null);
 
@@ -53,6 +54,7 @@ export function HomeScreen() {
       <Screen className={styles.screen}>
         <HomeHeader name={settings.name} />
         {search}
+        {deposits.length > 0 && <FdHomeCard />}
         <HomeEmpty />
       </Screen>
     );
@@ -69,6 +71,7 @@ export function HomeScreen() {
         <ViewToggle value={grid ? 'grid' : 'list'} onChange={(view) => updateSettings({ view })} />
       </Row>
       <YearSummary year={year} moneyIn={yearTotals.moneyIn} moneyOut={yearTotals.moneyOut} />
+      <FdHomeCard />
       {grid ? (
         <div className={styles.grid}>
           {months.map((m) => (

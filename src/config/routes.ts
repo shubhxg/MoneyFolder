@@ -24,6 +24,7 @@ export const ROUTES = {
   settings: '/settings/',
   categories: '/categories/',
   export: '/export/',
+  fd: '/fd/',
   month: (month: MonthKey) => withQuery('/month/', { key: month }),
   entry: (id: string) => withQuery('/entry/', { id }),
   add: (options: { id?: string; date?: DayKey } = {}) => withQuery('/add/', options),

@@ -53,4 +53,12 @@ describe('dataReducer', () => {
     expect(() => dataReducer(frozen, { type: 'entry/upsert', entry: entry('a', 5) })).not.toThrow();
     expect(frozen.entries[0]?.amount).toBe(100);
   });
+
+  it('adds, updates and removes deposits', () => {
+    const deposit = { id: 'd1', amount: 100, date: '2026-12-01', note: '', createdAt: 'x' };
+    let state = dataReducer(EMPTY_DATA, { type: 'deposit/upsert', deposit });
+    state = dataReducer(state, { type: 'deposit/upsert', deposit: { ...deposit, note: 'SBI' } });
+    expect(state.deposits).toEqual([{ ...deposit, note: 'SBI' }]);
+    expect(dataReducer(state, { type: 'deposit/remove', id: 'd1' }).deposits).toEqual([]);
+  });
 });

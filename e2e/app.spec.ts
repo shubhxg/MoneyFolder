@@ -177,6 +177,38 @@ test('export', async () => {
   expect(text.split('\n')[0]).toBe('date,type,amount,category,note');
 });
 
+test('fixed deposit is kept apart from the months', async () => {
+  await page.goto('/');
+  await page.getByRole('link', { name: /Fixed deposit/ }).click();
+  await page.waitForURL('**/fd/');
+  await expect(page.getByText('No FD money yet')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Add money to FD' }).first().click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('button', { name: 'Add', exact: true })).toBeDisabled();
+  await dialog.getByLabel('Amount').fill('85000');
+  await dialog.getByLabel('Date').fill('2026-11-10');
+  await dialog.getByLabel('Bank or FD name').fill('SBI 1 year');
+  await dialog.getByRole('button', { name: 'Add ₹85,000' }).click();
+  await expect(toast()).toContainText('₹85,000 added to FD');
+  await expect(page.getByText('In your FD')).toBeVisible();
+  await expect(page.getByRole('button', { name: /SBI 1 year/ })).toBeVisible();
+
+  // It doesn't change November's money out.
+  await page.goto('/month/?key=2026-11');
+  await expect(page.getByText('−₹3,271', { exact: true })).toBeVisible();
+
+  // Home shows the running total; a mistaken deposit can be removed and restored.
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: /Fixed deposit.*₹85,000/ })).toBeVisible();
+  await page.goto('/fd/');
+  await page.getByRole('button', { name: /SBI 1 year/ }).click();
+  await page.getByRole('button', { name: 'Remove this deposit' }).click();
+  await expect(page.getByText('No FD money yet')).toBeVisible();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.getByRole('button', { name: /SBI 1 year/ })).toBeVisible();
+});
+
 test('garden', async () => {
   await page.goto('/garden/?month=2026-11');
   await expect(page.getByRole('button', { name: '3: Sunflower, 3-day streak' })).toBeVisible();

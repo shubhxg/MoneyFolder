@@ -19,12 +19,13 @@ import { createId } from '@/lib/id';
 import {
   categoriesRepo,
   clearAll,
+  depositsRepo,
   entriesRepo,
   loadAll,
   saveSettings,
   saveStickers,
 } from '@/lib/db/repository';
-import type { Category, Entry, MonthKey, Settings, Sticker } from '@/types';
+import type { Category, Deposit, Entry, MonthKey, Settings, Sticker } from '@/types';
 import { dataReducer, EMPTY_DATA, type DataAction, type DataState } from './reducer';
 
 export type LoadStatus = 'loading' | 'ready' | 'unavailable';
@@ -38,6 +39,9 @@ export interface DataActions {
   updateSettings(patch: Partial<Settings>): Promise<void>;
   /** Replaces a month's stickers with the result of `update`, which receives the current list. */
   updateMonthStickers(month: MonthKey, update: (stickers: readonly Sticker[]) => Sticker[]): Promise<void>;
+  saveDeposit(deposit: Deposit): Promise<void>;
+  /** Removes a deposit (to fix a mistake) and returns a function that puts it back. */
+  deleteDeposit(id: string): Promise<() => Promise<void>>;
   /** Adds rows from a CSV, skipping ones that already exist. Returns how many entries were added. */
   importRows(rows: readonly ParsedRow[]): Promise<number>;
   /** Deletes everything and returns the app to first-run state. */
@@ -77,6 +81,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
             categories,
             settings: { ...DEFAULT_SETTINGS, ...stored.settings },
             stickers: stored.stickers,
+            deposits: stored.deposits,
           },
         });
         setStatus('ready');
@@ -127,6 +132,20 @@ export function DataProvider({ children }: { children: ReactNode }) {
         };
         await saveStickers(dataReducer(stateRef.current, action).stickers);
         apply(action);
+      },
+      async saveDeposit(deposit) {
+        await depositsRepo.put(deposit);
+        apply({ type: 'deposit/upsert', deposit });
+      },
+      async deleteDeposit(id) {
+        const deposit = stateRef.current.deposits.find((d) => d.id === id);
+        await depositsRepo.remove(id);
+        apply({ type: 'deposit/remove', id });
+        return async () => {
+          if (!deposit) return;
+          await depositsRepo.put(deposit);
+          apply({ type: 'deposit/upsert', deposit });
+        };
       },
       async importRows(rows) {
         const { entries, categories } = stateRef.current;

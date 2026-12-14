@@ -1,6 +1,14 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DB_NAME, resetDatabaseConnection } from '../db/database';
-import { categoriesRepo, clearAll, entriesRepo, loadAll, saveSettings, saveStickers } from '../db/repository';
+import {
+  categoriesRepo,
+  clearAll,
+  depositsRepo,
+  entriesRepo,
+  loadAll,
+  saveSettings,
+  saveStickers,
+} from '../db/repository';
 import { DEFAULT_SETTINGS } from '@/config/settings';
 
 beforeEach(async () => {
@@ -13,7 +21,13 @@ beforeEach(async () => {
 
 describe('repository', () => {
   it('starts empty', async () => {
-    expect(await loadAll()).toEqual({ entries: [], categories: [], settings: null, stickers: {} });
+    expect(await loadAll()).toEqual({
+      entries: [],
+      categories: [],
+      settings: null,
+      stickers: {},
+      deposits: [],
+    });
   });
 
   it('saves and loads everything', async () => {
@@ -70,11 +84,24 @@ describe('repository', () => {
     const data = await loadAll();
     expect(data.entries[0]?.note).toBe('Salary');
     expect(data.settings).toMatchObject({ name: 'Shubh', theme: 'dark', setupDone: true });
+    // Opening it upgraded the database to v2 and added the deposits store.
+    expect(data.deposits).toEqual([]);
+  });
+
+  it('saves, loads and removes fixed deposits', async () => {
+    const deposit = { id: 'd1', amount: 8_500_000, date: '2026-11-10', note: 'SBI', createdAt: 'x' };
+    await depositsRepo.put(deposit);
+    expect((await loadAll()).deposits).toEqual([deposit]);
+    await depositsRepo.remove('d1');
+    expect((await loadAll()).deposits).toEqual([]);
   });
 
   it('clears everything', async () => {
     await saveSettings(DEFAULT_SETTINGS);
+    await depositsRepo.put({ id: 'd1', amount: 100, date: '2026-11-10', note: '', createdAt: 'x' });
     await clearAll();
-    expect((await loadAll()).settings).toBeNull();
+    const data = await loadAll();
+    expect(data.settings).toBeNull();
+    expect(data.deposits).toEqual([]);
   });
 });

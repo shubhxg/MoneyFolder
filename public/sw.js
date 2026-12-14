@@ -24,6 +24,7 @@ const PAGES = [
   '/settings/',
   '/categories/',
   '/export/',
+  '/fd/',
   '/garden/',
 ];
 const ASSETS = [

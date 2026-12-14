@@ -1,16 +1,23 @@
 /**
  * Minimal promise wrapper around IndexedDB.
  *
- * The database name, version and store layout are shared with the original
+ * The database name and the first three stores are shared with the original
  * (pre-Next.js) app. Do not rename them: users' existing data lives here.
+ *
+ * Versions:
+ * 1. entries, categories, kv (v1 app)
+ * 2. adds deposits (fixed deposits)
+ *
+ * The upgrade only ever adds missing stores, so it works from any older version.
  */
 export const DB_NAME = 'money-folders';
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 export const STORES = {
   entries: 'entries',
   categories: 'categories',
   kv: 'kv',
+  deposits: 'deposits',
 } as const;
 
 export type StoreName = (typeof STORES)[keyof typeof STORES];
@@ -28,6 +35,8 @@ export function openDatabase(): Promise<IDBDatabase> {
       if (!db.objectStoreNames.contains(STORES.categories))
         db.createObjectStore(STORES.categories, { keyPath: 'id' });
       if (!db.objectStoreNames.contains(STORES.kv)) db.createObjectStore(STORES.kv, { keyPath: 'k' });
+      if (!db.objectStoreNames.contains(STORES.deposits))
+        db.createObjectStore(STORES.deposits, { keyPath: 'id' });
     };
     request.onsuccess = () => {
       const db = request.result;
