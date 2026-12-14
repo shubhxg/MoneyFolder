@@ -50,6 +50,7 @@ export const categoriesRepo = {
 
 export const depositsRepo = {
   put: (deposit: Deposit) => write(STORES.deposits, (s) => s.put(deposit)),
+  putMany: (deposits: readonly Deposit[]) => write(STORES.deposits, (s) => deposits.forEach((d) => s.put(d))),
   remove: (id: string) => write(STORES.deposits, (s) => s.delete(id)),
 };
 

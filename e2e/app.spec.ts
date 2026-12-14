@@ -209,6 +209,26 @@ test('fixed deposit is kept apart from the months', async () => {
   await expect(page.getByRole('button', { name: /SBI 1 year/ })).toBeVisible();
 });
 
+test('export includes FD deposits and re-importing them adds nothing', async () => {
+  await page.goto('/export/');
+  await page.getByRole('radio', { name: /^Everything/ }).click();
+  await expect(page.getByRole('switch', { name: /Include FD deposits/ })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: /^Export \d+ entries \+ 1 FD deposit$/ }).click();
+  const file = await (await download).path();
+  expect(readFileSync(file, 'utf8')).toContain('2026-11-10,fd,85000.00,Fixed deposit,SBI 1 year');
+
+  await page.getByRole('switch', { name: /Include FD deposits/ }).click();
+  await expect(page.getByRole('button', { name: /^Export \d+ entries$/ })).toBeVisible();
+
+  await page.goto('/settings/');
+  await page.locator('input[type=file]').setInputFiles(file);
+  await expect(toast()).toContainText('Nothing imported');
+});
+
 test('garden', async () => {
   await page.goto('/garden/?month=2026-11');
   await expect(page.getByRole('button', { name: '3: Sunflower, 3-day streak' })).toBeVisible();

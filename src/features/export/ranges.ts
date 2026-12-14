@@ -1,5 +1,5 @@
 import { addMonths, currentMonthKey, monthName, monthOf, shortMonthName } from '@/lib/dates';
-import type { Entry } from '@/types';
+import type { DayKey } from '@/types';
 
 export type ExportRangeId = 'this' | 'last' | 'six' | 'all';
 
@@ -7,7 +7,8 @@ export interface ExportRange {
   id: ExportRangeId;
   label: string;
   description: string;
-  includes(entry: Entry): boolean;
+  /** True if a row with this date (an entry or an FD deposit) is in the range. */
+  includes(item: { date: DayKey }): boolean;
 }
 
 /** The export choices, relative to the current month. */
@@ -34,6 +35,6 @@ export function exportRanges(now: Date = new Date()): ExportRange[] {
       description: `${shortMonthName(sixStart)}–${shortMonthName(month)}`,
       includes: (e) => monthOf(e.date) >= sixStart,
     },
-    { id: 'all', label: 'Everything', description: 'All entries', includes: () => true },
+    { id: 'all', label: 'Everything', description: 'All time', includes: () => true },
   ];
 }

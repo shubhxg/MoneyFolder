@@ -14,7 +14,7 @@ import {
 } from 'react';
 import { createDefaultCategories, UNKNOWN_CATEGORY } from '@/config/categories';
 import { DEFAULT_SETTINGS } from '@/config/settings';
-import { planImport, type ParsedRow } from '@/lib/csv';
+import { planDepositImport, planImport, type ParsedCsv } from '@/lib/csv';
 import { createId } from '@/lib/id';
 import {
   categoriesRepo,
@@ -42,8 +42,8 @@ export interface DataActions {
   saveDeposit(deposit: Deposit): Promise<void>;
   /** Removes a deposit (to fix a mistake) and returns a function that puts it back. */
   deleteDeposit(id: string): Promise<() => Promise<void>>;
-  /** Adds rows from a CSV, skipping ones that already exist. Returns how many entries were added. */
-  importRows(rows: readonly ParsedRow[]): Promise<number>;
+  /** Adds rows from a CSV, skipping ones that already exist. Returns how many of each were added. */
+  importCsv(rows: ParsedCsv): Promise<{ entries: number; deposits: number }>;
   /** Deletes everything and returns the app to first-run state. */
   wipeAll(): Promise<void>;
 }
@@ -147,9 +147,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
           apply({ type: 'deposit/upsert', deposit });
         };
       },
-      async importRows(rows) {
-        const { entries, categories } = stateRef.current;
-        const plan = planImport(rows, { entries, categories }, createId, Date.now());
+      async importCsv(rows) {
+        const { entries, categories, deposits } = stateRef.current;
+        const now = Date.now();
+        const plan = planImport(rows.entries, { entries, categories }, createId, now);
+        const newDeposits = planDepositImport(rows.deposits, deposits, createId, now);
         if (plan.categories.length) {
           await categoriesRepo.putMany(plan.categories);
           apply({ type: 'categories/add', categories: plan.categories });
@@ -158,7 +160,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
           await entriesRepo.putMany(plan.entries);
           apply({ type: 'entries/add', entries: plan.entries });
         }
-        return plan.entries.length;
+        if (newDeposits.length) {
+          await depositsRepo.putMany(newDeposits);
+          apply({ type: 'deposits/add', deposits: newDeposits });
+        }
+        return { entries: plan.entries.length, deposits: newDeposits.length };
       },
       async wipeAll() {
         await clearAll();

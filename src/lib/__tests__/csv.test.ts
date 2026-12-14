@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Category, Entry } from '@/types';
-import { entriesToCsv, parseCsv, parseEntryRows, planImport } from '../csv';
+import { parseCsv, parseCsvRows, parseEntryRows, planDepositImport, planImport, toCsv } from '../csv';
 
 const NOW = Date.UTC(2026, 11, 12, 10);
 
@@ -34,7 +34,7 @@ describe('csv', () => {
       note: 'Chai, "large"',
       createdAt: '',
     };
-    const csv = entriesToCsv([entry], () => 'Café');
+    const csv = toCsv([entry], () => 'Café');
     const [row] = parseEntryRows(csv);
     expect(row).toEqual({
       date: '2026-11-22',
@@ -75,5 +75,45 @@ describe('csv', () => {
       '2026-12-12T10:00:00.000Z',
       '2026-12-12T10:00:00.001Z',
     ]);
+  });
+
+  it('writes FD deposits as type fd and reads them back separately', () => {
+    const entry: Entry = {
+      id: 'e',
+      date: '2026-11-22',
+      type: 'out',
+      amount: 9000,
+      catId: 'c2',
+      note: 'Chai',
+      createdAt: '',
+    };
+    const deposit = { id: 'd', date: '2026-11-10', amount: 8_500_000, note: 'SBI, 1 year', createdAt: '' };
+    const csv = toCsv([entry], () => 'Café', [deposit]);
+    expect(csv.split('\n')).toEqual([
+      'date,type,amount,category,note',
+      '2026-11-10,fd,85000.00,Fixed deposit,"SBI, 1 year"',
+      '2026-11-22,out,90.00,Café,Chai',
+    ]);
+    expect(parseCsvRows(csv)).toEqual({
+      entries: [{ date: '2026-11-22', type: 'out', amount: 9000, category: 'Café', note: 'Chai' }],
+      deposits: [{ date: '2026-11-10', amount: 8_500_000, note: 'SBI, 1 year' }],
+    });
+    // FD rows never turn into income entries.
+    expect(parseEntryRows(csv)).toHaveLength(1);
+  });
+
+  it('skips deposits that already exist but keeps genuine repeats', () => {
+    const existing = [{ id: 'd', date: '2026-11-10', amount: 100, note: 'SBI', createdAt: '' }];
+    const rows = [
+      { date: '2026-11-10', amount: 100, note: 'SBI' },
+      { date: '2026-11-10', amount: 100, note: 'SBI' },
+      { date: '2026-12-01', amount: 200, note: '' },
+    ];
+    const added = planDepositImport(rows, existing, () => 'new', NOW);
+    expect(added.map((d) => [d.date, d.amount])).toEqual([
+      ['2026-11-10', 100],
+      ['2026-12-01', 200],
+    ]);
+    expect(added[1]?.createdAt).toBe('2026-12-12T10:00:00.001Z');
   });
 });

@@ -1,27 +1,28 @@
 'use client';
 
 import { useCallback } from 'react';
-import { parseEntryRows } from '@/lib/csv';
+import { parseCsvRows } from '@/lib/csv';
 import { plural } from '@/lib/plural';
 import { useDataActions } from '@/state/data/DataProvider';
 import { useToast } from '@/state/toast/ToastProvider';
 
-/** Imports a CSV file chosen by the user and reports the result in a toast. */
+/** Imports a CSV file chosen by the user (entries and FD deposits) and reports the result in a toast. */
 export function useCsvImport() {
-  const { importRows } = useDataActions();
+  const { importCsv } = useDataActions();
   const toast = useToast();
   return useCallback(
     async (file: File) => {
-      const added = await importRows(parseEntryRows(await file.text()));
+      const added = await importCsv(parseCsvRows(await file.text()));
+      const parts = [
+        added.entries && plural(added.entries, 'entry', 'entries'),
+        added.deposits && plural(added.deposits, 'FD deposit', 'FD deposits'),
+      ].filter(Boolean);
       toast(
-        added
-          ? {
-              title: `Imported ${plural(added, 'entry', 'entries')}`,
-              subtitle: 'They are now in their month folders',
-            }
+        parts.length
+          ? { title: `Imported ${parts.join(' and ')}`, subtitle: 'Everything is back in its place' }
           : { title: 'Nothing imported', subtitle: 'Check the file has date, type, amount, category, note' },
       );
     },
-    [importRows, toast],
+    [importCsv, toast],
   );
 }

@@ -29,6 +29,7 @@ export type DataAction =
   | { type: 'settings/update'; patch: Partial<Settings> }
   | { type: 'stickers/set'; month: MonthKey; stickers: Sticker[] }
   | { type: 'deposit/upsert'; deposit: Deposit }
+  | { type: 'deposits/add'; deposits: Deposit[] }
   | { type: 'deposit/remove'; id: string };
 
 const upsert = <T extends { id: string }>(list: readonly T[], item: T): T[] => {
@@ -60,6 +61,8 @@ export function dataReducer(state: DataState, action: DataAction): DataState {
       return { ...state, settings: { ...state.settings, ...action.patch } };
     case 'deposit/upsert':
       return { ...state, deposits: upsert(state.deposits, action.deposit) };
+    case 'deposits/add':
+      return { ...state, deposits: [...state.deposits, ...action.deposits] };
     case 'deposit/remove':
       return { ...state, deposits: state.deposits.filter((d) => d.id !== action.id) };
     case 'stickers/set': {
